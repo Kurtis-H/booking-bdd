@@ -89,8 +89,8 @@ jobs:
         run: |
           npm ci
           npm run build
-          API_URL=http://127.0.0.1:8080 nohup npx vite preview --port 4173 --strictPort > ../web.log 2>&1 &
-          for i in $(seq 1 60); do curl -sf localhost:4173/ > /dev/null && exit 0; sleep 1; done
+          API_URL=http://127.0.0.1:8080 nohup npx vite preview --host 127.0.0.1 --port 4173 --strictPort > ../web.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf 127.0.0.1:4173/ > /dev/null && exit 0; sleep 1; done
           cat ../web.log; exit 1
       - run: npx playwright install --with-deps chrome
       - run: pip install -r robot/requirements.txt

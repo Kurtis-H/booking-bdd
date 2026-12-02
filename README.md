@@ -77,7 +77,7 @@ npm run wiremock &      # WireMock on :8080
 curl -X POST localhost:8080/__admin/mappings -d @wiremock/pass-through.json
 
 # booking-web, for the web scenarios:
-npm run build && API_URL=http://127.0.0.1:8080 npx vite preview --port 4173
+npm run build && API_URL=http://127.0.0.1:8080 npx vite preview --host 127.0.0.1 --port 4173
 
 npm run api             # Cucumber, API
 npm run web             # Cucumber, web (Google Chrome)
