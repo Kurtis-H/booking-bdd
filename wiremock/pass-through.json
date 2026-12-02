@@ -1,0 +1,5 @@
+{
+  "priority": 10,
+  "request": { "urlPattern": ".*" },
+  "response": { "proxyBaseUrl": "http://127.0.0.1:8000" }
+}

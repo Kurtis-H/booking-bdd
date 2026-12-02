@@ -1,0 +1,28 @@
+{
+  "name": "booking-bdd",
+  "version": "1.0.0",
+  "scripts": {
+    "api": "NODE_OPTIONS=\"--import tsx\" cucumber-js",
+    "web": "NODE_OPTIONS=\"--import tsx\" cucumber-js --profile web",
+    "typecheck": "tsc --noEmit",
+    "wiremock": "java -jar node_modules/wiremock/build/wiremock-standalone-3.13.2.jar --port 8080 --disable-banner"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kurtis-H/booking-bdd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kurtis-H/booking-bdd/issues"
+  },
+  "homepage": "https://github.com/Kurtis-H/booking-bdd#readme",
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "wiremock": "3.13.2"
+  },
+  "private": true,
+  "type": "module"
+}

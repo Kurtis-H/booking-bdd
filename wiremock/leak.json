@@ -1,0 +1,13 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/orders/[0-9]+",
+    "headers": { "X-API-Key": { "equalTo": "key-user-59" } }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "id": 1, "reference": "BK-LEAK-0001", "total_cents": 2500, "status": "paid", "items": [], "products": [] }
+  }
+}
