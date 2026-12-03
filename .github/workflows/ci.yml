@@ -102,7 +102,8 @@ jobs:
         run: robot --outputdir reports/robot robot/
       - name: Karate
         working-directory: karate
-        run: mvn -B test -Dapi.url=http://127.0.0.1:8080
+        # Retries only failed downloads: Maven Central rate-limits shared runners (HTTP 429).
+        run: ../scripts/mvn-retry.sh test -Dapi.url=http://127.0.0.1:8080
       - name: Each suite catches a planted leak
         run: bash scripts/prove.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

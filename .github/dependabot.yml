@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # CI runs Node 22: newer @types/node would allow APIs this Node doesn't have.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: maven
     directory: "/karate"
     schedule:
