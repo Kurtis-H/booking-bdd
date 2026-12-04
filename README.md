@@ -50,7 +50,7 @@ The API scenarios exist three times, against the same API through the same WireM
 | Best at | Rules a product owner signs off; the same steps drive the API and a browser | Readable suites without much code; strong reporting | API tests with the least glue: requests, matching and data in one file |
 | Weakest at | Two layers to maintain, and step text must match exactly | Logic gets awkward (loops, data shaping) | Browser testing is possible but not its strength |
 
-Each suite keeps to its own buyers (Cucumber 1 to 50, Robot 51 to 58, Karate signs up a new account per scenario), so they can run side by side.
+Each suite keeps to its own buyers (Cucumber 1 to 50, Robot 51 to 58, Karate signs up a new account per scenario, confirming it with the link the API emails to a Mailpit inbox), so they can run side by side.
 
 ## Proof each suite catches a bug
 
@@ -69,7 +69,8 @@ caught   karate: only "Another buyer can't see an order" failed
 ```bash
 # api-performance-lab, Postgres running:
 python -m app.seed --events 30 --seats 40 --users 60 --demo-keys
-RATE_LIMIT_PER_MINUTE=0 SIGNUPS_PER_HOUR=0 FLAGS_REFRESH_SECONDS=1 uvicorn app.main:app --port 8000
+RATE_LIMIT_PER_MINUTE=0 SIGNUPS_PER_HOUR=0 FLAGS_REFRESH_SECONDS=1 \
+  SMTP_HOST=localhost SMTP_PORT=1025 uvicorn app.main:app --port 8000   # Karate reads sign-up links from Mailpit (:8025)
 
 # here:
 npm ci
