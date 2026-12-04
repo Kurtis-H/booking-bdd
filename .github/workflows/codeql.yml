@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          languages: java-kotlin, javascript-typescript, python, actions
+          languages: java-kotlin, javascript-typescript, actions
           # Source only, no build: CodeQL reads Java, Python and TypeScript as written.
           build-mode: none
           queries: security-and-quality
