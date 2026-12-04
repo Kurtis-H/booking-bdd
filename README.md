@@ -68,7 +68,7 @@ caught   karate: only "Another buyer can't see an order" failed
 
 ```bash
 # api-performance-lab, Postgres running:
-python -m app.seed --events 30 --seats 40 --users 60
+python -m app.seed --events 30 --seats 40 --users 60 --demo-keys
 RATE_LIMIT_PER_MINUTE=0 SIGNUPS_PER_HOUR=0 FLAGS_REFRESH_SECONDS=1 uvicorn app.main:app --port 8000
 
 # here:
