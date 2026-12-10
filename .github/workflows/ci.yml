@@ -100,15 +100,25 @@ jobs:
       - run: npx playwright install --with-deps chrome
       - run: pip install -r robot/requirements.txt
       - name: Cucumber, API scenarios
-        run: npm run api
+        run: npm run api -- --format junit:reports/cucumber-api.xml
       - name: Cucumber, web scenarios with WireMock faults
-        run: npm run web
+        run: npm run web -- --format junit:reports/cucumber-web.xml
       - name: Robot Framework
-        run: robot --outputdir reports/robot robot/
+        run: robot --outputdir reports/robot --xunit xunit.xml robot/
       - name: Karate
         working-directory: karate
         # Retries only failed downloads: Maven Central rate-limits shared runners (HTTP 429).
         run: ../scripts/mvn-retry.sh test -Dapi.url=http://127.0.0.1:8080
+      - name: Report results to the quality dashboard
+        # Before the planted-leak runs below: they rerun the suites and replace the reports.
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            junit Cucumber, API scenarios: reports/cucumber-api.xml
+            junit Cucumber, web scenarios: reports/cucumber-web.xml
+            junit Robot Framework: reports/robot/xunit.xml
+            junit Karate: karate/target/surefire-reports/TEST-*.xml
       - name: Each suite catches a planted leak
         run: bash scripts/prove.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
