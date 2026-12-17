@@ -17,7 +17,7 @@
   "homepage": "https://github.com/Kurtis-H/booking-bdd#readme",
   "devDependencies": {
     "@cucumber/cucumber": "13.3.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@types/node": "22.20.7",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
